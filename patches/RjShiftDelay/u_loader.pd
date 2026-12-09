@@ -1,0 +1,4 @@
+#N canvas 0 0 500 200 10;
+#X obj 30 30 inlet;
+#X obj 30 90 outlet;
+#X text 30 130 OWL version of rjlib's u_loader: no presets or scene saving. Kept so that effects keep their inlet and outlet.;

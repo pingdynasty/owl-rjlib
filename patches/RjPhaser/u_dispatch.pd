@@ -1,0 +1,11 @@
+#N canvas 0 0 500 260 10;
+#X obj 30 30 inlet;
+#X obj 30 60 list trim;
+#X obj 30 90 route \$2;
+#X obj 30 130 s \$1-\$2;
+#X obj 120 130 outlet;
+#X text 30 180 OWL version of rjlib's u_dispatch: routes a "<name> <value>" message to \$1-<name> \, passes anything else on. No state saving (u_sssad).;
+#X connect 0 0 1 0;
+#X connect 1 0 2 0;
+#X connect 2 0 3 0;
+#X connect 2 1 4 0;
