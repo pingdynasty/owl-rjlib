@@ -1,67 +1,854 @@
 {
-  "RjFreqShifter": {
-    "description": "Frequency shifter (rjlib e_freqshift): A shift -500 to 500 Hz",
-    "stages": [{"fx": "e_freqshift", "params": [["A", "freq", -500, 500]]}]
-  },
-  "RjPitchShifter": {
-    "description": "Pitch shifter (rjlib e_pitchshift): A pitch -12 to 12 semitones, B window 20 to 200 ms",
-    "stages": [{"fx": "e_pitchshift", "params": [["A", "pitch", -12, 12], ["B", "size", 20, 200]]}]
-  },
-  "RjDubDelay": {
-    "description": "Stereo dub / ping-pong delay (rjlib e_dubdel): A beat 50 to 1500 ms, B right divisor 1 to 4 (left delay is the beat), C feedback, D dry/wet",
-    "stages": [{"fx": "e_dubdel", "init": "dell 1, bq 2, bpitch 83",
-                "params": [["A", "basedur", 50, 1500], ["B", "delr", 1, 4], ["C", "feedback", 0, 1], ["D", "dry", 0, 1]]}]
-  },
-  "RjPhaser": {
-    "description": "Phaser (rjlib e_phaser): A rate 0.02 to 5 Hz, B depth",
-    "stages": [{"fx": "e_phaser", "params": [["A", "freq", 0.02, 5], ["B", "depth", 0, 1]]}]
-  },
-  "RjBitcrusher": {
-    "description": "Bitcrusher (rjlib e_bitcrusher): A quantisation steps 2 to 128, B dry/wet",
-    "stages": [{"fx": "e_bitcrusher", "params": [["A", "depth", 2, 128], ["B", "dry", 0, 1]]}]
-  },
-  "RjTremolo": {
-    "description": "Tremolo (rjlib e_tremolo): A rate 0.5 to 20 Hz, B dry/wet",
-    "stages": [{"fx": "e_tremolo", "params": [["A", "freq", 0.5, 20], ["B", "dry", 0, 1]]}]
-  },
-  "RjStereoWidener": {
-    "description": "Stereo widener (rjlib e_stereowidener): A width",
-    "stages": [{"fx": "e_stereowidener", "params": [["A", "width", 0, 1]]}]
-  },
-  "RjSoftClip": {
-    "description": "Soft clipper (rjlib e_softclip): A drive, B dry/wet",
-    "stages": [{"fx": "e_softclip", "params": [["A", "drive", 0, 1], ["B", "dry", 0, 1]]}]
-  },
-  "RjResoLop": {
-    "description": "Resonant low-pass (rjlib e_reslop): A cutoff 50 to 8000 Hz, B resonance 1 to 10, C dry/wet",
-    "stages": [{"fx": "e_reslop", "params": [["A", "freq", 50, 8000], ["B", "q", 1, 10], ["C", "dry", 0, 1]]}]
-  },
-  "RjLoFi": {
-    "description": "Multi-fx: bitcrusher, resonant low-pass and soft clip in series. A crush steps 2 to 128, B cutoff 50 to 8000 Hz, C resonance 1 to 10, D drive",
-    "stages": [
-      {"fx": "e_bitcrusher", "init": "dry 0", "params": [["A", "depth", 2, 128]]},
-      {"fx": "e_reslop", "init": "dry 0", "params": [["B", "freq", 50, 8000], ["C", "q", 1, 10]]},
-      {"fx": "e_softclip", "init": "dry 0", "params": [["D", "drive", 0, 1]]}]
-  },
-  "RjShiftDelay": {
-    "description": "Multi-fx: frequency shifter into a stereo dub delay. A shift -500 to 500 Hz, B beat 50 to 1500 ms, C feedback, D dry/wet",
-    "stages": [
-      {"fx": "e_freqshift", "params": [["A", "freq", -500, 500]]},
-      {"fx": "e_dubdel", "init": "dell 1, delr 2, bq 2, bpitch 83",
-       "params": [["B", "basedur", 50, 1500], ["C", "feedback", 0, 1], ["D", "dry", 0, 1]]}]
-  },
-  "RjPitchDelay": {
-    "description": "Multi-fx: pitch shifter into a stereo dub delay. A pitch -12 to 12 semitones, B beat 50 to 1500 ms, C feedback, D dry/wet",
-    "stages": [
-      {"fx": "e_pitchshift", "init": "size 100", "params": [["A", "pitch", -12, 12]]},
-      {"fx": "e_dubdel", "init": "dell 1, delr 2, bq 2, bpitch 83",
-       "params": [["B", "basedur", 50, 1500], ["C", "feedback", 0, 1], ["D", "dry", 0, 1]]}]
-  },
-  "RjModWide": {
-    "description": "Multi-fx: phaser, tremolo and stereo widener in series. A phaser rate 0.02 to 5 Hz, B phaser depth, C tremolo rate 0.5 to 20 Hz, D width",
-    "stages": [
-      {"fx": "e_phaser", "params": [["A", "freq", 0.02, 5], ["B", "depth", 0, 1]]},
-      {"fx": "e_tremolo", "init": "dry 0.5", "params": [["C", "freq", 0.5, 20]]},
-      {"fx": "e_stereowidener", "params": [["D", "width", 0, 1]]}]
+ "RjFreqShifter": {
+  "description": "Frequency shifter (rjlib e_freqshift). A Shift -500 to 500 Hz",
+  "stages": [
+   {
+    "fx": "e_freqshift",
+    "params": [
+     [
+      "A",
+      "Shift",
+      "freq",
+      -500,
+      500,
+      100
+     ]
+    ]
+   }
+  ]
+ },
+ "RjPitchShifter": {
+  "description": "Pitch shifter (rjlib e_pitchshift). A Pitch -12 to 12 semitones, B Window 20 to 200 ms",
+  "stages": [
+   {
+    "fx": "e_pitchshift",
+    "params": [
+     [
+      "A",
+      "Pitch",
+      "pitch",
+      -12,
+      12,
+      7
+     ],
+     [
+      "B",
+      "Window",
+      "size",
+      20,
+      200,
+      100
+     ]
+    ]
+   }
+  ]
+ },
+ "RjDubDelay": {
+  "description": "Stereo dub / ping-pong delay (rjlib e_dubdel). A Time 50 to 1500 ms (left delay), B Ratio 1 to 4 (the right delay is Time / Ratio), C Feedback, D Mix",
+  "stages": [
+   {
+    "fx": "e_dubdel",
+    "init": "dell 1, bq 2, bpitch 83",
+    "params": [
+     [
+      "A",
+      "Time",
+      "basedur",
+      50,
+      1500,
+      375
+     ],
+     [
+      "B",
+      "Ratio",
+      "delr",
+      1,
+      4,
+      2
+     ],
+     [
+      "C",
+      "Feedback",
+      "feedback",
+      0,
+      1,
+      0.5
+     ],
+     [
+      "D",
+      "Mix",
+      "dry",
+      1,
+      0,
+      0.5
+     ]
+    ]
+   }
+  ]
+ },
+ "RjPhaser": {
+  "description": "Phaser (rjlib e_phaser). A Rate 0.02 to 5 Hz, B Depth",
+  "stages": [
+   {
+    "fx": "e_phaser",
+    "params": [
+     [
+      "A",
+      "Rate",
+      "freq",
+      0.02,
+      5,
+      0.3
+     ],
+     [
+      "B",
+      "Depth",
+      "depth",
+      0,
+      1,
+      0.7
+     ]
+    ]
+   }
+  ]
+ },
+ "RjBitcrusher": {
+  "description": "Bitcrusher (rjlib e_bitcrusher). A Steps 2 to 128 (quantisation levels), B Mix",
+  "stages": [
+   {
+    "fx": "e_bitcrusher",
+    "params": [
+     [
+      "A",
+      "Steps",
+      "depth",
+      2,
+      128,
+      16
+     ],
+     [
+      "B",
+      "Mix",
+      "dry",
+      1,
+      0,
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "RjTremolo": {
+  "description": "Tremolo (rjlib e_tremolo). A Rate 0.5 to 20 Hz, B Depth",
+  "stages": [
+   {
+    "fx": "e_tremolo",
+    "params": [
+     [
+      "A",
+      "Rate",
+      "freq",
+      0.5,
+      20,
+      5
+     ],
+     [
+      "B",
+      "Depth",
+      "dry",
+      1,
+      0,
+      0.7
+     ]
+    ]
+   }
+  ]
+ },
+ "RjStereoWidener": {
+  "description": "Stereo widener (rjlib e_stereowidener). A Width",
+  "stages": [
+   {
+    "fx": "e_stereowidener",
+    "params": [
+     [
+      "A",
+      "Width",
+      "width",
+      0,
+      1,
+      0.5
+     ]
+    ]
+   }
+  ]
+ },
+ "RjSoftClip": {
+  "description": "Soft clipper (rjlib e_softclip). A Drive, B Mix",
+  "stages": [
+   {
+    "fx": "e_softclip",
+    "params": [
+     [
+      "A",
+      "Drive",
+      "drive",
+      0,
+      1,
+      0.5
+     ],
+     [
+      "B",
+      "Mix",
+      "dry",
+      1,
+      0,
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "RjResoLop": {
+  "description": "Resonant low-pass (rjlib e_reslop). A Cutoff 46 Hz to 8.4 kHz, B Resonance 1 to 10, C Mix",
+  "stages": [
+   {
+    "fx": "e_reslop",
+    "params": [
+     [
+      "A",
+      "Cutoff",
+      "freq",
+      30,
+      120,
+      84,
+      {
+       "curve": "exp"
+      }
+     ],
+     [
+      "B",
+      "Resonance",
+      "q",
+      1,
+      10,
+      3
+     ],
+     [
+      "C",
+      "Mix",
+      "dry",
+      1,
+      0,
+      1
+     ]
+    ]
+   }
+  ]
+ },
+ "RjLoFi": {
+  "description": "Multi-fx: bitcrusher, resonant low-pass and soft clip in series. A Steps 2 to 128, B Cutoff 46 Hz to 8.4 kHz, C Resonance 1 to 10, D Drive",
+  "stages": [
+   {
+    "fx": "e_bitcrusher",
+    "init": "dry 0",
+    "params": [
+     [
+      "A",
+      "Steps",
+      "depth",
+      2,
+      128,
+      16
+     ]
+    ]
+   },
+   {
+    "fx": "e_reslop",
+    "init": "dry 0",
+    "params": [
+     [
+      "B",
+      "Cutoff",
+      "freq",
+      30,
+      120,
+      96,
+      {
+       "curve": "exp"
+      }
+     ],
+     [
+      "C",
+      "Resonance",
+      "q",
+      1,
+      10,
+      2
+     ]
+    ]
+   },
+   {
+    "fx": "e_softclip",
+    "init": "dry 0",
+    "params": [
+     [
+      "D",
+      "Drive",
+      "drive",
+      0,
+      1,
+      0.3
+     ]
+    ]
+   }
+  ]
+ },
+ "RjShiftDelay": {
+  "description": "Multi-fx: frequency shifter into a stereo dub delay. A Shift -500 to 500 Hz, B Time 50 to 1500 ms, C Feedback, D Mix",
+  "stages": [
+   {
+    "fx": "e_freqshift",
+    "params": [
+     [
+      "A",
+      "Shift",
+      "freq",
+      -500,
+      500,
+      50
+     ]
+    ]
+   },
+   {
+    "fx": "e_dubdel",
+    "init": "dell 1, delr 2, bq 2, bpitch 83",
+    "params": [
+     [
+      "B",
+      "Time",
+      "basedur",
+      50,
+      1500,
+      375
+     ],
+     [
+      "C",
+      "Feedback",
+      "feedback",
+      0,
+      1,
+      0.5
+     ],
+     [
+      "D",
+      "Mix",
+      "dry",
+      1,
+      0,
+      0.5
+     ]
+    ]
+   }
+  ]
+ },
+ "RjPitchDelay": {
+  "description": "Multi-fx: pitch shifter into a stereo dub delay. A Pitch -12 to 12 semitones, B Time 50 to 1500 ms, C Feedback, D Mix",
+  "stages": [
+   {
+    "fx": "e_pitchshift",
+    "init": "size 100",
+    "params": [
+     [
+      "A",
+      "Pitch",
+      "pitch",
+      -12,
+      12,
+      12
+     ]
+    ]
+   },
+   {
+    "fx": "e_dubdel",
+    "init": "dell 1, delr 2, bq 2, bpitch 83",
+    "params": [
+     [
+      "B",
+      "Time",
+      "basedur",
+      50,
+      1500,
+      375
+     ],
+     [
+      "C",
+      "Feedback",
+      "feedback",
+      0,
+      1,
+      0.5
+     ],
+     [
+      "D",
+      "Mix",
+      "dry",
+      1,
+      0,
+      0.5
+     ]
+    ]
+   }
+  ]
+ },
+ "RjModWide": {
+  "description": "Multi-fx: phaser, tremolo and stereo widener in series. A Rate (phaser) 0.02 to 5 Hz, B Depth (phaser), C Tremolo rate 0.5 to 20 Hz, D Width",
+  "stages": [
+   {
+    "fx": "e_phaser",
+    "params": [
+     [
+      "A",
+      "Rate",
+      "freq",
+      0.02,
+      5,
+      0.3
+     ],
+     [
+      "B",
+      "Depth",
+      "depth",
+      0,
+      1,
+      0.7
+     ]
+    ]
+   },
+   {
+    "fx": "e_tremolo",
+    "init": "dry 0.5",
+    "params": [
+     [
+      "C",
+      "Tremolo",
+      "freq",
+      0.5,
+      20,
+      4
+     ]
+    ]
+   },
+   {
+    "fx": "e_stereowidener",
+    "params": [
+     [
+      "D",
+      "Width",
+      "width",
+      0,
+      1,
+      0.6
+     ]
+    ]
+   }
+  ]
+ },
+ "RjPad": {
+  "description": "Saw pad synth (rjlib s_spad, ajf), MIDI notes. A Cutoff, B Resonance, C Envelope (filter), D Release; Push: next preset (floppybass, sweeppad, acid, stringypad, solo)",
+  "synth": {
+   "fx": "s_spad",
+   "arg": "\\$0-spad",
+   "presets": [
+    "floppybass",
+    "sweeppad",
+    "acid",
+    "stringypad",
+    "solo"
+   ],
+   "params": [
+    [
+     "A",
+     "Cutoff",
+     "osc1c",
+     0,
+     1,
+     null
+    ],
+    [
+     "B",
+     "Resonance",
+     "osc1b",
+     0,
+     1,
+     null
+    ],
+    [
+     "C",
+     "Envelope",
+     "osc1d",
+     0,
+     1,
+     null
+    ],
+    [
+     "D",
+     "Release",
+     "env1r",
+     0,
+     1,
+     null
+    ]
+   ]
   }
+ },
+ "RjJuno": {
+  "description": "Juno / Jupiter style analogue voice (rjlib s_ejun, ajf), MIDI notes. A Cutoff, B Resonance, C Envelope (filter), D Release; Push: next preset (orchy, raveybrass, shortbass, pwmchorus, screamerpad, moogybass)",
+  "synth": {
+   "fx": "s_ejun",
+   "arg": "\\$0-ejun",
+   "presets": [
+    "orchy",
+    "raveybrass",
+    "shortbass",
+    "pwmchorus",
+    "screamerpad",
+    "moogybass"
+   ],
+   "params": [
+    [
+     "A",
+     "Cutoff",
+     "mod2a",
+     0,
+     1,
+     null
+    ],
+    [
+     "B",
+     "Resonance",
+     "mod2b",
+     0,
+     1,
+     null
+    ],
+    [
+     "C",
+     "Envelope",
+     "mod2c",
+     0,
+     1,
+     null
+    ],
+    [
+     "D",
+     "Release",
+     "env1r",
+     0,
+     1,
+     null
+    ]
+   ]
+  }
+ },
+ "RjChip": {
+  "description": "Chip tune synth (rjlib s_chip, ajf), MIDI notes. A Bright, B Wave, C Glide, D Release; Push: next preset (fatbass, portsaw, reedy1, pure, piano, organ1, oboe)",
+  "synth": {
+   "fx": "s_chip",
+   "arg": "\\$0-chip",
+   "presets": [
+    "fatbass",
+    "portsaw",
+    "reedy1",
+    "pure",
+    "piano",
+    "organ1",
+    "oboe"
+   ],
+   "params": [
+    [
+     "A",
+     "Bright",
+     "osc1a",
+     0,
+     1,
+     null
+    ],
+    [
+     "B",
+     "Wave",
+     "osc1b",
+     0,
+     1,
+     null
+    ],
+    [
+     "C",
+     "Glide",
+     "mod3c",
+     0,
+     1,
+     null
+    ],
+    [
+     "D",
+     "Release",
+     "env1r",
+     0,
+     1,
+     null
+    ]
+   ]
+  }
+ },
+ "RjCZ": {
+  "description": "Phase distortion / sync synth (rjlib s_czz, ajf), MIDI notes. A Filter, B Detune, C Sync, D Release; Push: next preset (BASSIC, FB-String-Brass1, Gentle-Sync, RoughSync-Bass, Full-Square-Lead, Slow-Hollow)",
+  "synth": {
+   "fx": "s_czz",
+   "arg": "\\$0-czz",
+   "presets": [
+    "BASSIC",
+    "FB-String-Brass1",
+    "Gentle-Sync",
+    "RoughSync-Bass",
+    "Full-Square-Lead",
+    "Slow-Hollow"
+   ],
+   "params": [
+    [
+     "A",
+     "Filter",
+     "mod1a",
+     0,
+     1,
+     null
+    ],
+    [
+     "B",
+     "Detune",
+     "mod1b",
+     0,
+     1,
+     null
+    ],
+    [
+     "C",
+     "Sync",
+     "mod1c",
+     0,
+     1,
+     null
+    ],
+    [
+     "D",
+     "Release",
+     "env3r",
+     0,
+     1,
+     null
+    ]
+   ]
+  }
+ },
+ "RjHarmonic": {
+  "description": "Harmonic mix synth (rjlib s_cwc, ajf), MIDI notes. A Filter, B Sweep, C Vibrato, D Release; Push: next preset (basic, dinosaur, cheesyorgan, cellosynth, leader, walkingbass, synpluck, accordian)",
+  "synth": {
+   "fx": "s_cwc",
+   "arg": "\\$0-cwc",
+   "presets": [
+    "basic",
+    "dinosaur",
+    "cheesyorgan",
+    "cellosynth",
+    "leader",
+    "walkingbass",
+    "synpluck",
+    "accordian"
+   ],
+   "params": [
+    [
+     "A",
+     "Filter",
+     "osc1b",
+     0,
+     1,
+     null
+    ],
+    [
+     "B",
+     "Sweep",
+     "mod3b",
+     0,
+     1,
+     null
+    ],
+    [
+     "C",
+     "Vibrato",
+     "mod1b",
+     0,
+     1,
+     null
+    ],
+    [
+     "D",
+     "Release",
+     "env1r",
+     0,
+     1,
+     null
+    ]
+   ]
+  }
+ },
+ "RjStrings": {
+  "description": "String synth (rjlib s_hstr, ajf), MIDI notes. A Formant, B Detune, C Vibrato, D Release; Push: next preset (string1, string2, lowstring, tremstring)",
+  "synth": {
+   "fx": "s_hstr",
+   "arg": "\\$0-hstr",
+   "presets": [
+    "string1",
+    "string2",
+    "lowstring",
+    "tremstring"
+   ],
+   "params": [
+    [
+     "A",
+     "Formant",
+     "mod2b",
+     0,
+     1,
+     null
+    ],
+    [
+     "B",
+     "Detune",
+     "osc1b",
+     0,
+     1,
+     null
+    ],
+    [
+     "C",
+     "Vibrato",
+     "mod1b",
+     0,
+     1,
+     null
+    ],
+    [
+     "D",
+     "Release",
+     "env1r",
+     0,
+     1,
+     null
+    ]
+   ]
+  }
+ },
+ "RjNoise": {
+  "description": "Sound effects synth (rjlib s_noiz, ajf), MIDI notes. A Filter, B Resonance, C LFO rate, D Chaos; Push: next preset (helicopter, classic-wind-rain, phasesweep, shot, thundery, steamtrain, rain, ping, metal, clap)",
+  "synth": {
+   "fx": "s_noiz",
+   "arg": "\\$0-noiz",
+   "presets": [
+    "helicopter",
+    "classic-wind-rain",
+    "phasesweep",
+    "shot",
+    "thundery",
+    "steamtrain",
+    "rain",
+    "ping",
+    "metal",
+    "clap"
+   ],
+   "params": [
+    [
+     "A",
+     "Filter",
+     "mod1b",
+     0,
+     1,
+     null
+    ],
+    [
+     "B",
+     "Resonance",
+     "mod1c",
+     0,
+     1,
+     null
+    ],
+    [
+     "C",
+     "LFO",
+     "mod2a",
+     0,
+     1,
+     null
+    ],
+    [
+     "D",
+     "Chaos",
+     "osc3a",
+     0,
+     1,
+     null
+    ]
+   ]
+  }
+ },
+ "RjShaper": {
+  "description": "Waveshaping synth (rjlib s_wsb, ajf), MIDI notes. A Shape, B Bright, C Ratio (FM), D Release; Push: next preset (pluck, techno-kick, synthbass, littlesaw, obxbass, clarinet, horns, stringy)",
+  "synth": {
+   "fx": "s_wsb",
+   "arg": "\\$0-wsb",
+   "presets": [
+    "pluck",
+    "techno-kick",
+    "synthbass",
+    "littlesaw",
+    "obxbass",
+    "clarinet",
+    "horns",
+    "stringy"
+   ],
+   "params": [
+    [
+     "A",
+     "Shape",
+     "mod2a",
+     0,
+     1,
+     null
+    ],
+    [
+     "B",
+     "Bright",
+     "osc1d",
+     0,
+     1,
+     null
+    ],
+    [
+     "C",
+     "Ratio",
+     "osc2b",
+     0,
+     1,
+     null
+    ],
+    [
+     "D",
+     "Release",
+     "env1r",
+     0,
+     1,
+     null
+    ]
+   ]
+  }
+ }
 }
