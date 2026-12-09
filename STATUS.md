@@ -96,7 +96,7 @@ Notes:
   4. a `[pipe]` into the `switch~` of a canvas that holds state (`s_pinknoise`).
 - **MIDI input in pdlang builds**: OwlProgram's pdlang wrapper (`PdlangPatch`) had none; it now sends notes,
   controllers, pitch bend, aftertouch and program changes to `[notein]` .. `[pgmin]`, with hvcc's values
-  (OwlProgram branch `feature/pdlang-midi-in`, not yet tested on a device).
+  (OwlProgram `feature/pdlang`, not yet tested on a device).
 - **Not yet checked by ear**: the parameter ranges come from reading each abstraction and its help patch, and the
   device tests had no audio input. Listen to each patch before publishing.
 - **rjlib effects not adapted**: `e_apdist` (unclear parameter ranges); the synths `s_fm4`, `s_fmoscil`, `s_rhodey`

@@ -26,7 +26,7 @@ through presets from their help patches. Build a folder with OwlProgram:
     make PATCHSOURCE=patches/RjPhaser HEAVY=RjPhaser PATCHNAME=RjPhaser patch       # hvcc
     make PATCHSOURCE=patches/RjPhaser PDLANG=RjPhaser PATCHNAME=RjPhaser patch      # pdlang
 
-The pdlang builds depend on the pdlang release, and OwlProgram's pdlang support (`feature/pdlang`; MIDI input for the synths: `feature/pdlang-midi-in`). They are
+The pdlang builds depend on the pdlang release, and OwlProgram's pdlang support (`feature/pdlang`). They are
 smaller and faster than the hvcc builds (`STATUS.md`).
 
 ## Licence
