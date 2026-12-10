@@ -6,8 +6,7 @@ an OWL Modular (OWL1, STM32F405, 168 MHz), each patch loaded from RAM; CPU as th
 32-sample block from a cycle counter around `processAudio`. The OWL3 builds and the synths are not tried on a
 device yet.
 
-Every parameter is an `@owl` receive with the effect's range and a default, `[r Cutoff @owl A @min 30 @max 120
-@default 84]`, so the OWL shows its name. Mix is 0 for dry to 1 for wet (rjlib's `dry`, reversed). Cutoff knobs are
+Every parameter is an `@owl` receive with the effect's range and a default, `[r Cutoff @owl A 30 120 84]`, so the OWL shows its name. Mix is 0 for dry to 1 for wet (rjlib's `dry`, reversed). Cutoff knobs are
 in MIDI notes through `[mtof]`: 30..120 is 46 Hz to 8.4 kHz.
 
 ## Effects

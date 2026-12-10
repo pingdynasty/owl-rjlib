@@ -2,9 +2,9 @@
 #X obj 20 20 adc~ 1 2;
 #X obj 20 160 e_pitchshift;
 #X obj 320 160 e_pitchshift;
-#X obj 640 20 r Pitch @owl A @min -12 @max 12 @default 7;
+#X obj 640 20 r Pitch @owl A -12 12 7;
 #X msg 640 70 pitch \$1;
-#X obj 840 20 r Window @owl B @min 20 @max 200 @default 100;
+#X obj 840 20 r Window @owl B 20 200 100;
 #X msg 840 70 size \$1;
 #X obj 20 260 dac~ 1 2;
 #X text 20 300 Pitch shifter (rjlib e_pitchshift). A Pitch -12 to 12 semitones \, B Window 20 to 200 ms;

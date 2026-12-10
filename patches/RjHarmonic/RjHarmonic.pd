@@ -7,7 +7,7 @@
 #X obj 20 260 *~ 1;
 #X obj 200 20 loadbang;
 #X msg 200 45 mod3d 0.181102 \, mod3c 0.267717 \, mod3b 0.102362 \, mod3a 0.102362 \, mod2d 0.409449 \, mod2c 0 \, mod2b 0.874016 \, mod2a 0.0393701 \, mod1d 0 \, mod1c 0 \, mod1b 0 \, mod1a 0 \, osc3d 0 \, osc3c 0 \, osc3b 0.480315 \, osc3a 0.682913 \, osc2d 0.212598 \, osc2c 0.582677 \, osc2b 1 \, osc2a 0.0472441 \, osc1d 0.645669 \, osc1c 0.543307 \, osc1b 0.0866142 \, osc1a 0.606299 \, env3r 0.0177165 \, env3s 0.354331 \, env3d 0.0551181 \, env3a 0.000629921 \, env2r 0.015748 \, env2s 0.0787402 \, env2d 0.0866142 \, env2a 0.000393701 \, env1r 0.00944882 \, env1s 0.0472441 \, env1d 0.0708661 \, env1a 0.00023622 \,;
-#X obj 200 80 r Preset @owl Push @min 0 @max 1 @default 0;
+#X obj 200 80 r Preset @owl Push 0 1 0;
 #X obj 200 105 sel 1;
 #X obj 200 130 f;
 #X obj 240 130 + 1;
@@ -21,13 +21,13 @@
 #X msg 350 315 mod3d 0 \, mod3c 0.102362 \, mod3b 0.771654 \, mod3a 0 \, mod2d 0.409449 \, mod2c 0 \, mod2b 0.889764 \, mod2a 0.0314961 \, mod1d 0 \, mod1c 0.0944882 \, mod1b 0.220472 \, mod1a 0.354331 \, osc3d 0 \, osc3c 0 \, osc3b 0 \, osc3a 0.360079 \, osc2d 0 \, osc2c 0 \, osc2b 0 \, osc2a 0.968504 \, osc1d 0.645669 \, osc1c 0 \, osc1b 0.385827 \, osc1a 1 \, env3r 0.000944882 \, env3s 0.0708661 \, env3d 0.0393701 \, env3a 0.00787402 \, env2r 0.00787402 \, env2s 0.204724 \, env2d 0.173228 \, env2a 0.00905512 \, env1r 0.00149606 \, env1s 0.858268 \, env1d 0.346457 \, env1a 0.00181102 \,;
 #X msg 380 340 mod3d 0 \, mod3c 0.0787402 \, mod3b 0.448819 \, mod3a 0.125984 \, mod2d 0.409449 \, mod2c 0 \, mod2b 0.456693 \, mod2a 0.834646 \, mod1d 0 \, mod1c 0.338583 \, mod1b 0 \, mod1a 0.362205 \, osc3d 0 \, osc3c 0 \, osc3b 0.11811 \, osc3a 0.795276 \, osc2d 0.724409 \, osc2c 0.425197 \, osc2b 0.125984 \, osc2a 0.0314961 \, osc1d 0.645669 \, osc1c 0.527559 \, osc1b 0.480315 \, osc1a 0.433071 \, env3r 0.00125984 \, env3s 0 \, env3d 0.0393701 \, env3a 0.000629921 \, env2r 0.0100787 \, env2s 0 \, env2d 0.015748 \, env2a 0.000629921 \, env1r 0.00905512 \, env1s 0 \, env1d 0.0314961 \, env1a 0.00015748 \,;
 #X msg 410 365 mod3d 0 \, mod3c 0 \, mod3b 0.80315 \, mod3a 0 \, mod2d 0.409449 \, mod2c 0 \, mod2b 0.456693 \, mod2a 0.834646 \, mod1d 0 \, mod1c 0.338583 \, mod1b 0.0314961 \, mod1a 0.362205 \, osc3d 0 \, osc3c 0 \, osc3b 0.11811 \, osc3a 0.795276 \, osc2d 0 \, osc2c 0.480315 \, osc2b 0.637795 \, osc2a 0.622047 \, osc1d 0.645669 \, osc1c 1 \, osc1b 0.724409 \, osc1a 0.92126 \, env3r 0.174488 \, env3s 0.023622 \, env3d 0.0787402 \, env3a 0.063622 \, env2r 0.136063 \, env2s 0.0708661 \, env2d 0.015748 \, env2a 0.0787402 \, env1r 0.00905512 \, env1s 0.0393701 \, env1d 0.267717 \, env1a 0.023622 \,;
-#X obj 600 80 r Filter @owl A @min 0 @max 1 @default 0.0866142;
+#X obj 600 80 r Filter @owl A 0 1 0.0866142;
 #X msg 600 130 osc1b \$1;
-#X obj 800 80 r Sweep @owl B @min 0 @max 1 @default 0.102362;
+#X obj 800 80 r Sweep @owl B 0 1 0.102362;
 #X msg 800 130 mod3b \$1;
-#X obj 1000 80 r Vibrato @owl C @min 0 @max 1 @default 0;
+#X obj 1000 80 r Vibrato @owl C 0 1 0;
 #X msg 1000 130 mod1b \$1;
-#X obj 1200 80 r Release @owl D @min 0 @max 1 @default 0.00944882;
+#X obj 1200 80 r Release @owl D 0 1 0.00944882;
 #X msg 1200 130 env1r \$1;
 #X obj 20 360 dac~ 1 2;
 #X text 20 400 Harmonic mix synth (rjlib s_cwc \, ajf) \, MIDI notes. A Filter \, B Sweep \, C Vibrato \, D Release \; Push: next preset (basic \, dinosaur \, cheesyorgan \, cellosynth \, leader \, walkingbass \, synpluck \, accordian);

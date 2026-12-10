@@ -3,13 +3,13 @@
 #X obj 20 160 e_dubdel;
 #X obj 640 20 loadbang;
 #X msg 640 45 dell 1 \, bq 2 \, bpitch 83;
-#X obj 940 20 r Time @owl A @min 50 @max 1500 @default 375;
+#X obj 940 20 r Time @owl A 50 1500 375;
 #X msg 940 70 basedur \$1;
-#X obj 1140 20 r Ratio @owl B @min 1 @max 4 @default 2;
+#X obj 1140 20 r Ratio @owl B 1 4 2;
 #X msg 1140 70 delr \$1;
-#X obj 1340 20 r Feedback @owl C @min 0 @max 1 @default 0.5;
+#X obj 1340 20 r Feedback @owl C 0 1 0.5;
 #X msg 1340 70 feedback \$1;
-#X obj 1540 20 r Mix @owl D @min 1 @max 0 @default 0.5;
+#X obj 1540 20 r Mix @owl D 1 0 0.5;
 #X msg 1540 70 dry \$1;
 #X obj 20 260 dac~ 1 2;
 #X text 20 300 Stereo dub / ping-pong delay (rjlib e_dubdel). A Time 50 to 1500 ms (left delay) \, B Ratio 1 to 4 (the right delay is Time / Ratio) \, C Feedback \, D Mix;

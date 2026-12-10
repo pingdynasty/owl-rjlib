@@ -2,9 +2,9 @@
 #X obj 20 20 adc~ 1 2;
 #X obj 20 160 e_softclip;
 #X obj 320 160 e_softclip;
-#X obj 640 20 r Drive @owl A @min 0 @max 1 @default 0.5;
+#X obj 640 20 r Drive @owl A 0 1 0.5;
 #X msg 640 70 drive \$1;
-#X obj 840 20 r Mix @owl B @min 1 @max 0 @default 1;
+#X obj 840 20 r Mix @owl B 1 0 1;
 #X msg 840 70 dry \$1;
 #X obj 20 260 dac~ 1 2;
 #X text 20 300 Soft clipper (rjlib e_softclip). A Drive \, B Mix;

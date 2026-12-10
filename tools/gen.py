@@ -5,7 +5,7 @@ An effect patch is a chain of rjlib effects between [adc~ 1 2] and [dac~ 1 2]: a
 a stereo one once. A synth patch plays an rjlib synth from MIDI: [notein] -> [poly] -> one synth per voice, summed
 to both outputs, optionally followed by effects.
 
-Each OWL parameter is an @owl receive, [r <Name> @owl <A..H> @min <min> @max <max> @default <default>], whose value
+Each OWL parameter is an @owl receive, [r <Name> @owl <A..H> <min> <max> <default>], whose value
 goes to the effect or synth control inlet as rjlib's "<method> <value>" message. A parameter with "curve": "exp" is
 in MIDI note numbers and goes through [mtof] (a cutoff, for example). Fixed settings (a synth's preset) are sent once
 at load. A synth's "presets" are stepped through with the push button. The patch folder gets a copy of every
@@ -88,7 +88,7 @@ class Patch:
         for p in params:
             owl, name, method, lo, hi, default = p[:6]
             opts = p[6] if len(p) > 6 else {}
-            r = self.obj("r %s @owl %s @min %g @max %g @default %g" % (name, owl, lo, hi, default), x, y)
+            r = self.obj("r %s @owl %s %g %g %g" % (name, owl, lo, hi, default), x, y)
             src = r
             if opts.get("curve") == "exp":
                 src = self.obj("mtof", x, y + 25)
@@ -164,7 +164,7 @@ class Patch:
         if presets:
             self.init(presets[0][1], targets, x, y - 60)
             # the push button steps through the presets
-            r = self.obj("r Preset @owl Push @min 0 @max 1 @default 0", x, y)
+            r = self.obj("r Preset @owl Push 0 1 0", x, y)
             sel = self.obj("sel 1", x, y + 25)
             cnt = self.obj("f", x, y + 50)
             inc = self.obj("+ 1", x + 40, y + 50)

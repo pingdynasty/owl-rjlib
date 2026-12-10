@@ -2,9 +2,9 @@
 #X obj 20 20 adc~ 1 2;
 #X obj 20 160 e_bitcrusher;
 #X obj 320 160 e_bitcrusher;
-#X obj 640 20 r Steps @owl A @min 2 @max 128 @default 16;
+#X obj 640 20 r Steps @owl A 2 128 16;
 #X msg 640 70 depth \$1;
-#X obj 840 20 r Mix @owl B @min 1 @max 0 @default 1;
+#X obj 840 20 r Mix @owl B 1 0 1;
 #X msg 840 70 dry \$1;
 #X obj 20 260 dac~ 1 2;
 #X text 20 300 Bitcrusher (rjlib e_bitcrusher). A Steps 2 to 128 (quantisation levels) \, B Mix;

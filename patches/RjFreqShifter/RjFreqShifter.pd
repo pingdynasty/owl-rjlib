@@ -2,7 +2,7 @@
 #X obj 20 20 adc~ 1 2;
 #X obj 20 160 e_freqshift;
 #X obj 320 160 e_freqshift;
-#X obj 640 20 r Shift @owl A @min -500 @max 500 @default 100;
+#X obj 640 20 r Shift @owl A -500 500 100;
 #X msg 640 70 freq \$1;
 #X obj 20 260 dac~ 1 2;
 #X text 20 300 Frequency shifter (rjlib e_freqshift). A Shift -500 to 500 Hz;

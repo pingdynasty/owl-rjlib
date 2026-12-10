@@ -2,9 +2,9 @@
 #X obj 20 20 adc~ 1 2;
 #X obj 20 160 e_tremolo;
 #X obj 320 160 e_tremolo;
-#X obj 640 20 r Rate @owl A @min 0.5 @max 20 @default 5;
+#X obj 640 20 r Rate @owl A 0.5 20 5;
 #X msg 640 70 freq \$1;
-#X obj 840 20 r Depth @owl B @min 1 @max 0 @default 0.7;
+#X obj 840 20 r Depth @owl B 1 0 0.7;
 #X msg 840 70 dry \$1;
 #X obj 20 260 dac~ 1 2;
 #X text 20 300 Tremolo (rjlib e_tremolo). A Rate 0.5 to 20 Hz \, B Depth;

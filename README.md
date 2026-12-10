@@ -19,7 +19,7 @@ Effects from [rjlib](https://github.com/rjdj/rjlib), the RjDj library of Pure Da
 ## OWL patches
 
 Each knob is an `@owl` receive named for what it does, with the parameter's range and a default,
-`[r Cutoff @owl A @min 30 @max 120 @default 84]`, sent to the effect or synth as rjlib's `<name> <value>` message.
+`[r Cutoff @owl A 30 120 84]`, sent to the effect or synth as rjlib's `<name> <value>` message.
 Mono effects run once per channel. The synths play MIDI notes (`[notein]`, one voice), and the push button steps
 through presets from their help patches. Build a folder with OwlProgram:
 

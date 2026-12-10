@@ -7,7 +7,7 @@
 #X obj 20 260 *~ 1;
 #X obj 200 20 loadbang;
 #X msg 200 45 mod3d 0 \, mod3c label _ \, mod3b 0.0740945 \, mod3a 0 \, mod2d 0 \, mod2c 0 \, mod2b 0.385827 \, mod2a 0.393701 \, mod1d 0 \, mod1c 0.244094 \, mod1b 0.0708661 \, mod1a 0 \, osc3d 0.385827 \, osc3c 0.499764 \, osc3b 0.0708661 \, osc3a 1 \, osc2d 0 \, osc2c 0.120945 \, osc2b 0.173228 \, osc2a 0 \, osc1d 0.448819 \, osc1c 0.346457 \, osc1b 0.377953 \, osc1a 1 \, env3r 0.0294488 \, env3s 1 \, env3d 0 \, env3a 0 \, env2r 0.0213386 \, env2s 0.0314961 \, env2d 0.035748 \, env2a 0 \, env1r 0.0393701 \, env1s 1 \, env1d 0 \, env1a 0 \,;
-#X obj 200 80 r Preset @owl Push @min 0 @max 1 @default 0;
+#X obj 200 80 r Preset @owl Push 0 1 0;
 #X obj 200 105 sel 1;
 #X obj 200 130 f;
 #X obj 240 130 + 1;
@@ -23,13 +23,13 @@
 #X msg 410 365 mod3d 0 \, mod3c label _ \, mod3b 0.0170866 \, mod3a 0 \, mod2d 0 \, mod2c 0 \, mod2b 0 \, mod2a 0 \, mod1d 0 \, mod1c 0 \, mod1b 0.409449 \, mod1a 0 \, osc3d 0.102362 \, osc3c 0.015748 \, osc3b 0.244094 \, osc3a 1 \, osc2d 0.251969 \, osc2c 0.0107087 \, osc2b 0.425197 \, osc2a 0 \, osc1d 0.181102 \, osc1c 0.00181102 \, osc1b 0.559055 \, osc1a 1 \, env3r 0.244094 \, env3s 0.015748 \, env3d 0.173228 \, env3a 0.00023622 \, env2r 0.244094 \, env2s 0.0629921 \, env2d 0.133858 \, env2a 0.000393701 \, env1r 0.212598 \, env1s 0.015748 \, env1d 0.0708661 \, env1a 0.000708661 \,;
 #X msg 440 390 mod3d 0 \, mod3c label _ \, mod3b 0.160709 \, mod3a 0 \, mod2d 0 \, mod2c 0 \, mod2b 0 \, mod2a 0 \, mod1d 0 \, mod1c 0.0472441 \, mod1b 0.275591 \, mod1a 0 \, osc3d 0.00787402 \, osc3c 0.00370079 \, osc3b 1 \, osc3a 1 \, osc2d 0.0472441 \, osc2c 0.00283465 \, osc2b 0.866142 \, osc2a 0 \, osc1d 1 \, osc1c 1 \, osc1b 0.984252 \, osc1a 1 \, env3r 0.0451968 \, env3s 0.015748 \, env3d 0.0272441 \, env3a 0.00023622 \, env2r 0.107953 \, env2s 0.0629921 \, env2d 0.0650394 \, env2a 0.000393701 \, env1r 0.0422835 \, env1s 0.015748 \, env1d 0.027874 \, env1a 0.000708661 \,;
 #X msg 470 415 mod3d 0 \, mod3c label _ \, mod3b 0.160709 \, mod3a 0 \, mod2d 0 \, mod2c 0 \, mod2b 0 \, mod2a 0 \, mod1d 0 \, mod1c 0.0472441 \, mod1b 0.275591 \, mod1a 0 \, osc3d 0.11811 \, osc3c 0.137559 \, osc3b 0.370079 \, osc3a 1 \, osc2d 0.149606 \, osc2c 0.120945 \, osc2b 0.173228 \, osc2a 0 \, osc1d 0.519685 \, osc1c 0.535433 \, osc1b 0.393701 \, osc1a 1 \, env3r 0.0294488 \, env3s 0.015748 \, env3d 0.0205512 \, env3a 0.00023622 \, env2r 0.0213386 \, env2s 0.0314961 \, env2d 0.035748 \, env2a 0 \, env1r 0.0344094 \, env1s 0.015748 \, env1d 0.0200787 \, env1a 0.000708661 \,;
-#X obj 600 80 r Filter @owl A @min 0 @max 1 @default 0.0708661;
+#X obj 600 80 r Filter @owl A 0 1 0.0708661;
 #X msg 600 130 mod1b \$1;
-#X obj 800 80 r Resonance @owl B @min 0 @max 1 @default 0.244094;
+#X obj 800 80 r Resonance @owl B 0 1 0.244094;
 #X msg 800 130 mod1c \$1;
-#X obj 1000 80 r LFO @owl C @min 0 @max 1 @default 0.393701;
+#X obj 1000 80 r LFO @owl C 0 1 0.393701;
 #X msg 1000 130 mod2a \$1;
-#X obj 1200 80 r Chaos @owl D @min 0 @max 1 @default 1;
+#X obj 1200 80 r Chaos @owl D 0 1 1;
 #X msg 1200 130 osc3a \$1;
 #X obj 20 360 dac~ 1 2;
 #X text 20 400 Sound effects synth (rjlib s_noiz \, ajf) \, MIDI notes. A Filter \, B Resonance \, C LFO rate \, D Chaos \; Push: next preset (helicopter \, classic-wind-rain \, phasesweep \, shot \, thundery \, steamtrain \, rain \, ping \, metal \, clap);
